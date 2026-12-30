@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="398" viewBox="0 0 1400 398" role="img" aria-labelledby="title description">
+  <title id="title">Genesis Prompt Expert</title>
+  <desc id="description">Create a Genesis prompt for… A short request opens into an organized document with three sections.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1=".35" x2="1" y2=".75">
+      <stop stop-color="#201329"/>
+      <stop offset=".58" stop-color="#2b1938"/>
+      <stop offset="1" stop-color="#3b214c"/>
+    </linearGradient>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#d9c4ef" opacity=".22"/>
+    </pattern>
+    <path id="burst" d="M0-31V31M-31 0H31M-22-22 22 22M-22 22 22-22" fill="none" stroke-width="12"/>
+    <path id="star" d="M0-26C3-7 7-3 26 0 7 3 3 7 0 26-3 7-7 3-26 0-7-3-3-7 0-26Z"/>
+  </defs>
+  <rect width="1400" height="398" rx="24" fill="url(#ink)"/>
+  <rect x="719" y="2" width="676" height="394" rx="24" fill="url(#dots)"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#fff5df" font-weight="700" letter-spacing="-5">
+    <text x="68" y="136" font-size="112" textLength="401" lengthAdjust="spacingAndGlyphs">Genesis</text>
+    <text x="68" y="243" font-size="110" textLength="360" lengthAdjust="spacingAndGlyphs">Prompt</text>
+    <text x="450" y="243" font-family="Georgia,'Times New Roman',serif" font-size="112" font-weight="400" font-style="italic" fill="#d8baff" letter-spacing="-6" textLength="307" lengthAdjust="spacingAndGlyphs">Expert</text>
+  </g>
+  <use href="#burst" transform="translate(527 96) rotate(12) scale(1.3)" stroke="#ff8046"/>
+  <g transform="translate(76 320)">
+    <path d="M0-11 13 0 0 11" stroke="#ff8c56" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="37" y="10" font-family="Consolas,'Courier New',monospace" font-size="32" fill="#f5e7ff" letter-spacing="-.6">Create a Genesis prompt for…</text>
+  </g>
+  <g stroke="#160f22" stroke-width="4" stroke-linejoin="round">
+    <path d="M817 229C891 228 878 49 1059 109L1062 134C932 90 923 272 841 270Z" fill="#9c6aca"/>
+    <path d="M819 240C936 263 941 147 1032 163L1078 186C951 185 975 265 850 275Z" fill="#d0b4ff"/>
+    <path d="M834 246C972 246 915 343 1120 268L1142 299C937 395 941 257 835 281Z" fill="#ff8146"/>
+  </g>
+  <g transform="matrix(1.04 -.275 .52 .91 958 102)" stroke="#180f23" stroke-width="4" stroke-linejoin="round">
+    <rect x="-49" y="24" width="230" height="258" rx="11" fill="#160e20"/>
+    <rect x="-40" y="16" width="230" height="258" rx="11" fill="#ff8046"/>
+    <rect x="-20" y="8" width="230" height="258" rx="11" fill="#bc93f4"/>
+    <path d="M11 0H187L230 42V247Q230 258 219 258H11Q0 258 0 247V11Q0 0 11 0Z" fill="#fff5df"/>
+    <path d="M187 0V32Q187 42 197 42H230Z" fill="#dabdff"/>
+    <use href="#burst" transform="translate(43 40) rotate(12) scale(.63)" stroke="#f36e3b"/>
+    <g stroke="none" fill="#2a1934">
+      <rect x="77" y="31" width="85" height="16" rx="4"/>
+      <rect x="24" y="70" width="181" height="3" rx="1.5"/>
+      <rect x="25" y="93" width="28" height="28" rx="14" fill="#ff8146"/>
+      <rect x="25" y="146" width="28" height="28" rx="5" fill="#a574dd"/>
+      <path d="m39 195 17 17-17 17-17-17Z" fill="#2a1934"/>
+      <rect x="71" y="94" width="128" height="9" rx="4"/>
+      <rect x="71" y="147" width="93" height="9" rx="4"/>
+      <rect x="71" y="199" width="119" height="9" rx="4"/>
+      <g fill="#a28f9b">
+        <rect x="71" y="112" width="95" height="7" rx="3.5"/>
+        <rect x="71" y="165" width="136" height="7" rx="3.5"/>
+        <rect x="71" y="217" width="72" height="7" rx="3.5"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(801 176) rotate(-12)" stroke="#160f22" stroke-linejoin="round">
+    <path d="M-7 27Q-7 10 10 10H119Q136 10 136 27V82Q136 99 119 99H44L14 118V99H10Q-7 99-7 82Z" stroke-width="4" fill="#9e4237"/>
+    <path d="M0 17Q0 0 17 0H126Q143 0 143 17V72Q143 89 126 89H51L21 108V89H17Q0 89 0 72Z" stroke-width="4" fill="#ff9055"/>
+    <path d="M31 29 47 44 31 59M69 58H104" fill="none" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <use href="#star" transform="translate(820 101) scale(.91)" fill="#fff5df"/>
+  <use href="#star" transform="translate(1292 90) scale(.65)" fill="#ff8c56"/>
+  <use href="#star" transform="translate(1330 115) scale(.36)" fill="#f3d9ff"/>
+</svg>
