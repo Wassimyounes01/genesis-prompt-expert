@@ -2,9 +2,30 @@
 
 # Genesis Prompt Expert
 
-**One sentence in. One ready-to-use prompt out.** Tell Genesis what you need in plain language. It writes instructions for an AI assistant, keeps your limits intact and adds a way to check the answer.
+**One sentence in. One ready-to-use prompt out.** Describe your goal in plain language. Genesis writes instructions for an AI assistant, preserves your constraints and adds a way to check the work.
 
 **[Copy the chat setup](START-HERE.md)** &nbsp; · &nbsp; **[Download the offline builder](../../releases/download/v1.0.0/genesis.html)** &nbsp; · &nbsp; **[Install the skill](../../releases/download/v1.0.0/genesis-prompt-expert-skill.zip)**
+
+## What can I say after “Create a Genesis prompt for…”?
+
+> “Create a Genesis prompt for turning my meeting notes into a one-page action plan.”
+
+**The prompt you get might read like this**
+
+> Turn the meeting notes below into a one-page action plan for the team. Separate confirmed decisions from proposals. Use a table with one row per action and columns for owner, deadline and supporting note. Mark missing details as unknown. Check every date and assignment against the notes before returning the plan.
+>
+> [Paste meeting notes here]
+
+**Three other ways to use Genesis**
+
+- **Build an app** — “Create a Genesis prompt for a booking app for a small salon.” Ask for a screen-by-screen plan and tests for double bookings, cancellations and an empty calendar.
+- **Learn a subject** — “Create a Genesis prompt for practicing Spanish at a café.” Specify your level and ask the tutor to wait for your answer before giving a hint.
+- **Direct a video** — “Create a Genesis prompt for a 15-second watch ad.” Ask for a shot list with timings, lighting and a final check that each shot fits the runtime.
+
+> [!TIP]
+> Paste [the chat setup](START-HERE.md) once. Say **“Create a Genesis prompt for…”** followed by your goal. If you stop at “for”, the assistant asks for the task.
+
+Genesis drafts the instructions. Run them separately when you want the work done. Follow-up revisions require a chat assistant that has the setup and previous prompt.
 
 ## Start with one sentence
 
