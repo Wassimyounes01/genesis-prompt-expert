@@ -68,9 +68,13 @@ test('a bare invocation asks one question and accepts the next task directly', (
   }
   const task = examples.practice;
   assert.equal(draft(task).status, 'ready');
-  for (const prefix of ['Create a Genesis prompt for ', 'Hey Creator Genesis, prompt of ', 'Could you please write a Genesis mega prompt for: ']) {
+  for (const prefix of ['Create a Genesis prompt for ', 'Hey Creator Genesis, prompt of ']) {
     assert.deepEqual(draft(prefix + task), draft(task), prefix);
   }
+  const explicit = draft('Could you please write a Genesis mega prompt for: ' + task);
+  assert.equal(explicit.mode, 'mega');
+  assert.ok(explicit.prompt.startsWith('Task\n' + task + '\n'));
+  assert.deepEqual(explicit.checks, draft(task).checks);
 });
 
 test('mentions, quoted examples and explicit negations do not trigger a draft', () => {

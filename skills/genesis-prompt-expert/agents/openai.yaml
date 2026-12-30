@@ -1,4 +1,4 @@
 interface:
   display_name: "Genesis Prompt Expert"
-  short_description: "Turn a rough idea into a prompt you can test"
+  short_description: "Turn goals into precise prompts with checks"
   default_prompt: "Use $genesis-prompt-expert to create a Genesis prompt for my next task."

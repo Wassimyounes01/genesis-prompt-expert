@@ -1,95 +1,148 @@
-![Genesis Prompt Expert. Create a Genesis prompt for…](assets/cover.svg)
+![Genesis Prompt Expert · Describe the goal and get a prompt that explains how to check the result](assets/cover.svg)
 
 # Genesis Prompt Expert
 
-**One sentence in. One ready-to-use prompt out.** Describe your goal in plain language. Genesis writes instructions for an AI assistant, preserves your constraints and adds a way to check the work.
+**Say “Create a Genesis prompt for…” and describe what you want.** Genesis turns your goal into instructions you can paste into an AI assistant. A complex project gets a detailed **Mega** prompt automatically. A simple request stays **Compact**.
 
-**[Copy the chat setup](START-HERE.md)** &nbsp; · &nbsp; **[Download the offline builder](../../releases/download/v1.0.0/genesis.html)** &nbsp; · &nbsp; **[Install the skill](../../releases/download/v1.0.0/genesis-prompt-expert-skill.zip)**
+**[Download the offline builder](../../releases/download/v2.0.0/genesis.html)** &nbsp; · &nbsp; **[Set up a chat](START-HERE.md)** &nbsp; · &nbsp; [Get the agent skill](../../releases/download/v2.0.0/genesis-prompt-expert-skill.zip) &nbsp; · &nbsp; [Explore 10 complete prompts](docs/examples.md)
 
-## What can I say after “Create a Genesis prompt for…”?
+## See exactly what you get
 
-> “Create a Genesis prompt for turning my meeting notes into a one-page action plan.”
+Imagine you're a salon owner. You know what a booking app should do, but there's a problem you may never think to test. **What happens if two people book the same time before either sees the confirmation?**
 
-**The prompt you get might read like this**
+### You ask
 
-> Turn the meeting notes below into a one-page action plan for the team. Separate confirmed decisions from proposals. Use a table with one row per action and columns for owner, deadline and supporting note. Mark missing details as unknown. Check every date and assignment against the notes before returning the plan.
->
-> [Paste meeting notes here]
+> Create a Genesis prompt for a salon booking app. Let clients book and cancel appointments. Prevent double bookings. Give me a working prototype and test it.
 
-**Three other ways to use Genesis**
+### Genesis returns this Mega prompt
 
-- **Build an app** — “Create a Genesis prompt for a booking app for a small salon.” Ask for a screen-by-screen plan and tests for double bookings, cancellations and an empty calendar.
-- **Learn a subject** — “Create a Genesis prompt for practicing Spanish at a café.” Specify your level and ask the tutor to wait for your answer before giving a hint.
-- **Direct a video** — “Create a Genesis prompt for a 15-second watch ad.” Ask for a shot list with timings, lighting and a final check that each shot fits the runtime.
+The following is the complete output of the offline builder in Auto mode. Only the heading styling changes here.
 
-> [!TIP]
-> Paste [the chat setup](START-HERE.md) once. Say **“Create a Genesis prompt for…”** followed by your goal. If you stop at “for”, the assistant asks for the task.
+<!-- EXAMPLE:START -->
+**Task**
 
-Genesis drafts the instructions. Run them separately when you want the work done. Follow-up revisions require a chat assistant that has the setup and previous prompt.
+a salon booking app. Let clients book and cancel appointments. Prevent double bookings. Give me a working prototype and test it.
 
-## Start with one sentence
+**Outcome**
 
-1. Open **[the setup block](START-HERE.md)**, copy it and paste it into a new chat once.
-2. Type **“Create a Genesis prompt for…”** and describe the task. You can send the task in the next message too.
-3. Copy the resulting prompt into the chat where you want the work done. Add the source material there.
+Make availability and confirmation agree. A successful booking must reserve one available slot exactly once.
 
-> Create a Genesis prompt for choosing a printer for 12 team shirts. Stay under $120 including delivery. Use only my quotes. Do not order anything.
+**Inputs**
 
-### What you get
+Preserve the brief’s limits and permissions. Ask one focused question only if a missing fact blocks the task. Otherwise label any necessary assumption.
+
+**Approach**
+
+1. Trace the shortest path from viewing availability to confirmation. Identify what owns a slot, how time is displayed and where booking state is stored.
+2. Use the existing project conventions. For a standalone prototype, keep sample appointments fictional and clearly label simulated storage.
+3. Check availability again when confirming. If another request has taken the slot, keep the first booking, explain the conflict and offer the remaining times.
+4. Cancel a confirmed booking and return its slot to availability. A second cancellation must leave the schedule unchanged.
+
+**Deliver**
+
+Deliver the runnable prototype and the shortest way to try it. Identify any simulated behavior. Include the expected and observed results for booking and cancellation when in scope.
+
+**Verify**
+
+Try two clients requesting the same slot. Expect one confirmation and one conflict. Check a different slot still works. If cancellation is in scope, rebook the released time. Flag any concurrency guarantee the prototype cannot prove. Map each control to a visible result. Test the main path, empty input and one failure case. Fix failures within scope and rerun the affected checks. Distinguish what you verified from what remains untested.
+<!-- EXAMPLE:END -->
+
+---
+
+**Why the extra detail matters**
+
+A prototype can look finished while allowing two bookings for the same slot. This prompt gives the builder a concrete failure to reproduce, a way to check the repair and a reason to tell you if the demo uses simulated storage. [Compare the shorter version of this same request](docs/examples.md#compact-override).
+
+## Choose how much detail you want
+
+| Ask for | What happens | Best for |
+| --- | --- | --- |
+| **Create a Genesis prompt for…** | Auto selects the depth from the task. | Everyday use. Start here. |
+| **Create a Genesis mega prompt for…** | A full brief with the outcome, inputs, work sequence, deliverable and tests. | Software, research, launches, creative direction and decisions with trade-offs. |
+| **Create a compact Genesis prompt for…** | A short handoff with your limits and the checks that matter most. | Small revisions, captions, translations and familiar tasks. |
+
+**Prompt length and answer length are separate.** You can ask for a Mega prompt that returns only a single JSON object, one recommendation or a six-word headline.
+
+<details>
+<summary><strong>Try a small task · A six-word bakery headline</strong></summary>
+
+> Create a Genesis prompt for write a six-word headline for a bakery opening. Return only the headline.
 
 ```text
-Help the team captain choose a printer for 12 shirts.
-Use only the quotes below. Do not place an order.
+Task
+write a six-word headline for a bakery opening. Return only the headline.
 
-Show one row per printer with the shirt subtotal, delivery,
-total and eligibility. Include delivery exactly once. Mark
-missing charges as unknown. Recommend the cheapest confirmed
-total under $120. If none qualifies, explain why.
+Follow the requested format exactly. Keep checks internal and omit extra commentary.
 
-Recalculate every total. A $119 total qualifies. A $120 total
-does not. Correct any mismatch before giving the recommendation.
+Count the final text against the requested length before answering.
 
-[Paste the quotes here]
+Check the result against the brief. Fix any mismatch and recheck.
 ```
 
-**Change one detail.** Say “Make it at most $120 instead.” Genesis will revise the prompt while keeping the quantity, delivery rule and purchasing restriction. Now a $120 quote qualifies. [Try the four test cases](docs/try-it.md).
+One test assistant returned **“Grand Opening: Sweet Treats Await You”**. That is the downstream answer. The prompt above is what Genesis gives you.
 
-## Choose your setup
+</details>
 
-| You want to… | Start here | How it works |
+## Start with a problem you recognize
+
+| You want to… | Details Genesis adds | What that helps you avoid |
 | --- | --- | --- |
-| **Use your usual chat** | [Copy the setup](START-HERE.md) · [Plain text](../../releases/download/v1.0.0/Genesis-Prompt-Expert.txt) | Paste once per chat or save it in your assistant’s instructions. The assistant handles follow-ups and revisions. |
-| **Work offline** | [Download genesis.html](../../releases/download/v1.0.0/genesis.html) | Open the file in your browser. Type a task or try an example, then select **Copy prompt**. No installation, account or API key. |
-| **Use an agent** | [Skill ZIP](../../releases/download/v1.0.0/genesis-prompt-expert-skill.zip) · [Inspect the instructions](skills/genesis-prompt-expert/SKILL.md) | Unzip it into a skills directory your agent reads. Keep the `genesis-prompt-expert` folder intact. Reload skills and use the same phrase. |
+| [Direct a 15-second watch ad](docs/examples.md#video-direction) | Shot timing, camera intent, lighting, a framing pass and a check of the last frame. | A beautiful sequence that runs over time or crops the product. |
+| [Launch a product in six weeks](docs/examples.md#product-launch) | Compare two channels, pick a first experiment and decide when to change course. | A calendar of activities with no way to tell which one worked. |
+| [Fix a duplicate checkout order](docs/examples.md#debugging) | Reproduce the double click, check saved orders and retest a normal purchase. | A button that looks fixed while the system still records two orders. |
+| [Reduce AI token use](docs/examples.md#performance) | Hold inputs and scoring fixed, include retries and look for lost correct answers. | A faster answer that only got shorter because it was cut off. |
+| [Review an existing app](docs/examples.md#read-only-review) | Prioritize issues by consequence and describe how to reproduce each one. | Turning a request for feedback into unapproved implementation work. |
+| [Extract decisions from notes](docs/examples.md#exact-data) | Keep proposals separate from decisions and leave an unnamed owner unknown. | Invented assignments entering your tracker. |
 
-The phrase works **after setup**. Chat behavior depends on the assistant. The offline builder uses English matching rules, processes one brief at a time and keeps no conversation history. It runs locally and makes no network requests. Pasting the result into another service shares it with that service.
+## What the expert brings to the task
 
-## What the expert adds
+Genesis adapts techniques from published prompting guides. You can inspect [the method and its sources](docs/field-guide.md) and [the complete check library](docs/checks.md).
 
-| A rough request | The check that matters |
+| Source | Applied idea | Practical benefit |
+| --- | --- | --- |
+| [OpenAI · Prompt engineering](https://developers.openai.com/api/docs/guides/prompt-engineering) | Separate instructions, examples and source material. Compare revisions on fixed cases. | A pasted document stays evidence. A shorter rewrite has to survive the same tests. |
+| [Google Gemini · Prompt design](https://ai.google.dev/gemini-api/docs/prompting-strategies) | Define constraints and demonstrate ambiguous cases with consistently formatted examples. | The assistant can distinguish a blank fee from a verified zero. |
+| [Google · 70 practical AI tips](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/) | **20 numbered examples** inspired ten everyday task checks, from meeting summaries to prototypes. | The prompt anticipates mistakes specific to the work. |
+| [Anthropic · Prompting practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) | Explain a constraint's purpose when the reason is known. | The assistant can apply the rule to an unfamiliar case. |
+| **Genesis** | Adaptive depth, task-specific approaches, four additional workflow checks and a repair step. | A working result has a test. An improvement has a comparison. A small task stays small. |
+
+The **14 checks** are original adaptations. A prompt gets up to two of the most relevant ones alongside the task plan. Some simple requests need none. This is an independent project with no provider affiliation.
+
+| A rough request | An example of a useful check |
 | --- | --- |
-| “Summarize the team call.” | Separate **decisions** from suggestions. Flag missing owners. |
-| “Tailor my résumé.” | Keep the strongest relevant proof. **Verify every number** against the source. |
-| “Turn this sketch into an app.” | Check what each control does with **empty input**. |
-| “Quiz me on photosynthesis.” | Ask a question and **wait for my attempt** before revealing the answer. |
+| “Summarize the team call.” | Separate decisions from ideas and mark missing owners. |
+| “Tailor my résumé.” | Trace every metric to the source. |
+| “Turn this sketch into an app.” | Test each control with empty input. |
+| “Quiz me on photosynthesis.” | Wait for an attempt before revealing the answer. |
 
-Genesis selects up to two of **[14 task-specific checks](docs/checks.md)**. A simple request can skip them all. The prompt writer drafts instructions only. You decide when to run them.
+## Start in your preferred tool
 
-### Learn the techniques
+1. **Your usual AI chat** — Copy [the setup block](START-HERE.md) or download [the plain-text setup](../../releases/download/v2.0.0/Genesis-Prompt-Expert.txt). Paste it once in a new conversation. Give your request, then refine it with “Make it shorter” or “Keep the same goal but make the audience beginners.” Save the setup in your assistant's instructions if you want it available across chats.
+2. **Your browser** — Download [genesis.html](../../releases/download/v2.0.0/genesis.html) and open it locally. The booking example is ready to explore. Switch between **Auto**, **Mega** and **Compact**, then copy the prompt. The file runs without an account, API key, network or saved history. It uses English matching rules and handles one brief at a time.
+3. **An agent that supports skills** — Extract [the skill ZIP](../../releases/download/v2.0.0/genesis-prompt-expert-skill.zip) into your agent’s skills directory. Keep the folder intact, reload skills and use the same phrase. [Inspect the skill](skills/genesis-prompt-expert/SKILL.md).
 
-The [field guide](docs/field-guide.md) shows how to separate instructions from evidence, demonstrate a tricky case and explain a constraint. It credits [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Google](https://aistudio.google.com/docs/prompting-strategies) and [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) alongside the examples. Genesis is an independent project.
+The phrase works in chat **after setup**. Chat assistants adapt the wording and can use the prior conversation. The offline builder uses local rules. All three paths draft the prompt. Paste it into the assistant doing the work when you want execution. Only share source material with a service you trust.
+
+## What changed in 2.0
+
+The previous offline builder gave the same basic wrapping to simple and complex goals. The new version makes the deliverable and its most likely failure explicit. It also supports a genuine depth override.
+
+On [15 fixed prompt checks](docs/results.md), the earlier offline outputs passed **8 of 15** and the new builder passed **15 of 15**. The new builder matched **12 of 12** specified depth choices. These are checks of the instructions, including their structure. They cannot predict the quality of every answer.
+
+[Try the budget exercise](docs/try-it.md) · [Reproduce the comparison](docs/results.md) · [Verify downloads](../../releases/download/v2.0.0/SHA256SUMS.txt)
 
 <details>
 <summary><strong>Build, customize and test</strong></summary>
 
-Use a recent Node.js release with the built-in test runner. No packages are required.
+Use Node.js 22 or newer. No package installation is required.
 
 ```sh
 node tools/build.cjs
 node tools/build.cjs --check
 node --test
+node tools/evaluate.cjs
 ```
 
-Edit [the instructions](src/instructions.txt), [the checks and matching rules](src/expert.js) or [the browser layout](src/page.html). Rebuild to update the chat block, skill and single-file app together. Run the [chat and outcome checks](docs/try-it.md) in your assistant after changing the wording.
+Edit [the chat instructions](src/instructions.txt), [offline logic and checks](src/expert.js), [example requests](tools/examples.cjs) or [browser layout](src/page.html). Rebuild before testing. The tests compare the README demonstration with the actual generated prompt.
 
 </details>

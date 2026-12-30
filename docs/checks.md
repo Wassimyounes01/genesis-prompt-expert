@@ -2,7 +2,7 @@
 
 # Choose a check that could change the result
 
-Pick **at most two** relevant checks. A useful test catches a plausible mistake. Skip checks that only add length. The chat instructions ask the assistant to choose by meaning. The [offline builder](../src/expert.js) matches English phrases in the order below and stops at two.
+Choose **up to two optional checks** in addition to the main task plan. A useful check catches a plausible mistake. The chat assistant chooses by meaning. The [offline builder](../src/expert.js) matches English phrases in the order below and stops at two. In Mega mode it also chooses an approach for the actual work, such as checking a booking conflict or timing a video. Those steps do not consume the two optional checks.
 
 ## Four workflow checks
 
@@ -15,7 +15,7 @@ Pick **at most two** relevant checks. A useful test catches a plausible mistake.
 
 ## Ten everyday applications
 
-The numbered references point to use cases in [Google’s collection of practical AI tips](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/). The tests and selection rules are original adaptations. Using a tip here gives the assistant instructions. It does not connect the assistant to any Google product.
+The references below point to **20 distinct examples** in [Google’s collection of 70 practical AI tips](https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/). The ten checks, four workflow checks above and all selection rules are original adaptations. These numbers refer to the source examples. No connection to a Google service is required.
 
 | Task | What can go wrong | What to test | Tip numbers |
 | --- | --- | --- | --- |
