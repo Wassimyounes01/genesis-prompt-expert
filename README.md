@@ -94,6 +94,18 @@ One test assistant returned **“Grand Opening: Sweet Treats Await You”**. Tha
 | [Review an existing app](docs/examples.md#read-only-review) | Prioritize issues by consequence and describe how to reproduce each one. | Turning a request for feedback into unapproved implementation work. |
 | [Extract decisions from notes](docs/examples.md#exact-data) | Keep proposals separate from decisions and leave an unnamed owner unknown. | Invented assignments entering your tracker. |
 
+## Can a cheaper supplier really meet the deadline?
+
+Asking a chat to “pick the cheapest printer” can produce a tidy ranking even when one delivery date is missing. A careful manual prompt could catch that too.
+
+**Worked example** — Try “Create a Genesis prompt for comparing two printers for 200 menus. They must arrive by Friday. Choose the lowest confirmed delivered price and show what is unknown.” Give the receiving assistant two quotes. A costs $92 delivered on Friday. B costs $79 before delivery, with no arrival date. Expect A. Now confirm that B ships for $8 and arrives Thursday. Expect B at $87.
+
+**What you gain** — The same prompt now has a test. Check that the choice changes only when price and delivery are both confirmed.
+
+**When to keep it simple** — If you have a clear question and complete figures, ask it directly. A generated prompt is useful when you want to repeat or hand off the decision.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 ## What the expert brings to the task
 
 Genesis adapts techniques from published prompting guides. You can inspect [the method and its sources](docs/field-guide.md) and [the complete check library](docs/checks.md).
